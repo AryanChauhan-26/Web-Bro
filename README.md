@@ -1,8 +1,8 @@
-# 🚀 [Web Bro]
+# 🚀 Web Bro
 
 **Turn a simple prompt into a website and get your startup off the ground.**
 
-[Web Bro] is an open-source tool for founders, students and creators. Describe your idea in plain language, and it helps you build a website and set up your startup project, even if you have little coding experience.
+Web Bro is an open-source tool for founders, students and creators. Describe your idea in plain language, and it helps you build a website and set up your startup project, even if you have little coding experience.
 
 ## ✨ Features
 
