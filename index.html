@@ -15,17 +15,7 @@
   <header class="site-header">
     <div class="nav-shell">
       <a class="landing-brand" href="#home" aria-label="Web Bro home">
-        <svg class="landing-logo" viewBox="0 0 32 32" aria-hidden="true">
-          <defs>
-            <linearGradient id="header-brand-gradient" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#8178ff"></stop>
-              <stop offset="1" stop-color="#493bc9"></stop>
-            </linearGradient>
-          </defs>
-          <rect x="1" y="1" width="30" height="30" rx="10" fill="url(#header-brand-gradient)"></rect>
-          <path d="M7.5 10.5v11l4.25-5.3L16 21.5v-11m4.5 0h3a3 3 0 0 1 0 6h-3v-6Zm0 6h3.5a3 3 0 0 1 0 6h-3.5v-6Z"
-            fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-        </svg><span>Web Bro</span>
+        <img class="landing-logo" src="assets/web-bro-neon-logo.png" alt="Web Bro">
       </a>
       <button class="mobile-menu-button" id="mobile-menu-button" type="button" aria-expanded="false"
         aria-controls="primary-navigation" aria-label="Open navigation">
@@ -60,7 +50,7 @@
               Watch Demo</a>
           </div>
           <div class="hero-assurance"><span class="assurance-check" aria-hidden="true">✓</span> Free to start <span
-              class="assurance-separator">·</span> Bring your own Gemini API key</div>
+              class="assurance-separator">·</span> Runs with a local AI model</div>
         </div>
 
         <div class="hero-visual reveal reveal-delay" aria-label="Illustration of the Web Bro website builder">
@@ -176,7 +166,7 @@
         </article>
         <article class="feature-card reveal"><span class="feature-icon icon-gold">◇</span>
           <h3>Private by design</h3>
-          <p>Your studio runs locally. Your Gemini key stays with the local service, not in generated website files.</p>
+          <p>Your studio and AI model run locally. Prompts go to Ollama on your computer, not to a hosted AI provider.</p>
           <span class="feature-caption">LOCAL-FIRST WORKFLOW</span>
         </article>
       </div>
@@ -220,19 +210,19 @@
       <div class="pricing-panel reveal">
         <div class="pricing-copy"><span class="section-pill">Simple to Start</span>
           <h2>Your next idea<br><span>has room to grow.</span></h2>
-          <p>Explore the Web Bro studio and build a project on your own device. You bring your Gemini API key; provider
-            usage may be billed by Google.</p><a class="button button-primary button-large" href="login.html">Start Building
+          <p>Explore the Web Bro studio and build a project on your own device. Install Ollama and download a local
+            model to power AI generation.</p><a class="button button-primary button-large" href="login.html">Start Building
             Free <span aria-hidden="true">→</span></a>
         </div>
         <div class="pricing-card"><span class="pricing-label">WEB BRO STUDIO</span>
           <div class="price-line"><strong>Free</strong><span>to get started</span></div>
-          <p>Bring your own Gemini API key to power AI generation.</p>
+          <p>Use a local Ollama model to power AI generation.</p>
           <ul>
             <li><span>✓</span> Local AI website studio</li>
             <li><span>✓</span> Preview, edit, and version your files</li>
             <li><span>✓</span> Export projects as ZIP</li>
             <li><span>✓</span> No Web Bro subscription</li>
-          </ul><small>Gemini API costs, if any, are separate and set by Google.</small>
+          </ul><small>Model downloads and performance depend on your computer and internet connection.</small>
         </div>
       </div>
     </section>
@@ -241,8 +231,8 @@
       <div class="docs-panel reveal">
         <div><span class="section-pill">Docs &amp; Setup</span>
           <h2>Ready when<br><span>you are.</span></h2>
-          <p>Web Bro runs on your Mac. Start the local service, sign in, and open the studio — no build step or package
-            installation.</p><a class="docs-link" href="README.md" target="_blank" rel="noopener">Read the setup guide
+          <p>Web Bro runs on your Mac. Install Ollama and a local model, start the service, then sign in and open the
+            studio.</p><a class="docs-link" href="README.md" target="_blank" rel="noopener">Read the setup guide
             <span aria-hidden="true">↗</span></a>
         </div>
         <div class="docs-checklist">
@@ -250,12 +240,12 @@
                 start.command</small></span><span class="docs-check-mark">✓</span></div>
           <div><span class="docs-check">02</span><span><b>Sign in to your studio</b><small>Create your local account
                 once</small></span><span class="docs-check-mark">✓</span></div>
-          <div><span class="docs-check">03</span><span><b>Bring a Gemini API key</b><small>Enter it privately in
-                Terminal</small></span><span class="docs-check-mark">✓</span></div>
+          <div><span class="docs-check">03</span><span><b>Install Ollama and a model</b><small>Follow the setup guide
+                before building</small></span><span class="docs-check-mark">✓</span></div>
         </div>
       </div>
-      <p class="docs-footnote">Web Bro does not issue Google API keys. Your key is provided by you, used by the local
-        service, and never included in exported sites.</p>
+      <p class="docs-footnote">Web Bro uses a local Ollama service. Model responses may vary depending on the model and
+        your computer.</p>
     </section>
 
     <section class="final-cta section-shell" id="get-started">
@@ -264,24 +254,13 @@
       <h2 class="reveal">Ready to Build Something<br><span>Amazing?</span></h2>
       <p class="reveal">Turn your ideas into reality with Web Bro.</p><a
         class="button button-primary button-large reveal" href="login.html"><span aria-hidden="true">✦</span> Start Building
-        for Free <span aria-hidden="true">→</span></a><small>Free to start · Your own Gemini API key required for AI
+        for Free <span aria-hidden="true">→</span></a><small>Free to start · Install Ollama and a local model for AI
         features</small>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner"><a class="landing-brand" href="#home"><svg class="landing-logo" viewBox="0 0 32 32"
-          aria-hidden="true">
-          <defs>
-            <linearGradient id="footer-brand-gradient" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#8178ff"></stop>
-              <stop offset="1" stop-color="#493bc9"></stop>
-            </linearGradient>
-          </defs>
-          <rect x="1" y="1" width="30" height="30" rx="10" fill="url(#footer-brand-gradient)"></rect>
-          <path d="M7.5 10.5v11l4.25-5.3L16 21.5v-11m4.5 0h3a3 3 0 0 1 0 6h-3v-6Zm0 6h3.5a3 3 0 0 1 0 6h-3.5v-6Z"
-            fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-        </svg><span>Web Bro</span></a><span>Ideas in. Beautiful websites out.</span>
+    <div class="footer-inner"><a class="landing-brand" href="#home" aria-label="Web Bro home"><img class="landing-logo" src="assets/web-bro-neon-logo.png" alt="Web Bro"></a><span>Ideas in. Beautiful websites out.</span>
       <div><a href="#features">Features</a><a href="#docs">Docs</a><a href="login.html">Sign in</a></div><span
         class="copyright">© <span id="current-year"></span> Web Bro Studio</span>
     </div>
