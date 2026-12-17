@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07060e">
+  <meta name="description" content="Web Bro Studio — Turn a simple prompt into a website and get your startup off the ground.">
+  <title>Web Bro Studio — Prompt to Startup Website</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/studio-dark.css">
+</head>
+<body class="studio-dark">
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a class="brand" href="./index.html" aria-label="Web Bro Studio">
+          <img class="brand-mark" src="../assets/web-bro-neon-logo.png" alt="Web Bro">
+        </a>
+        <span class="brand-tag">Studio</span>
+      </div>
+
+      <div class="project-heading" style="display:none;">
+        <span class="project-dot" aria-hidden="true"></span>
+        <span id="project-name">Untitled project</span>
+        <span class="save-state" id="save-state">Saved locally</span>
+      </div>
+
+      <div class="top-actions">
+        <button class="topbar-search" id="topbar-search-button" type="button" title="Jump to prompt (⌘K)">
+          <span aria-hidden="true">⌕</span>
+          <span>Search anything...</span>
+          <kbd>⌘ K</kbd>
+        </button>
+        <a class="button button-quiet" id="startup-kit-button" href="./startup-kit.html" data-kit-nav title="Open Startup Kit &amp; Docs">
+          <span class="icon" aria-hidden="true">📖</span><span class="button-label">Startup Kit</span>
+        </a>
+        <button class="icon-button small-icon-button" id="test-connection-button" type="button" title="Test AI connection" aria-label="Test AI connection">⌁</button>
+        <span class="free-credit-badge" id="free-credit-badge" title="Free daily Copilot Fusion credits">Free credits: 0</span>
+        <span class="account-email" id="account-email" title="Signed-in account"></span>
+        <button class="button button-quiet" id="logout-button" type="button" title="Sign out of Web Bro">Sign out</button>
+      </div>
+    </header>
+
+    <!-- Main 3-Column IDE Workspace -->
+    <main class="studio-grid">
+      <!-- Column 1: Left Navigation Rail -->
+      <aside class="left-rail" aria-label="Workspace navigation">
+        <nav class="rail-nav">
+          <button class="rail-item is-active" type="button" id="rail-studio-button">
+            <span class="rail-icon" aria-hidden="true">⌂</span><span>Studio</span>
+          </button>
+          <a class="rail-item" href="./startup-options.html" data-kit-nav>
+            <span class="rail-icon" aria-hidden="true">⊞</span><span>Templates</span>
+          </a>
+          <button class="rail-item" type="button" id="history-button">
+            <span class="rail-icon" aria-hidden="true">📁</span><span>Projects</span>
+          </button>
+          <a class="rail-item" href="./startup-tools.html" data-kit-nav>
+            <span class="rail-icon" aria-hidden="true">🚀</span><span>Deployments</span>
+          </a>
+          <button class="rail-item" type="button" id="settings-button">
+            <span class="rail-icon" aria-hidden="true">⚙</span><span>Settings</span>
+          </button>
+        </nav>
+
+        <div class="rail-bottom">
+          <a class="oss-card" href="https://github.com/AryanChauhan-26/Web-Bro" target="_blank" rel="noopener noreferrer">
+            <span class="oss-bolt" aria-hidden="true">⚡</span>
+            <strong>Open Source<br>Forever</strong>
+            <span>Star us on GitHub ★</span>
+          </a>
+          <div class="rail-version">
+            <span>Web Bro <small>v1.0.0</small></span>
+            <button class="rail-signout" id="new-project-button" type="button" title="Start a new project">+ New</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Column 2: Describe Your Idea, Quick Templates, Your Projects -->
+      <aside class="prompt-column" aria-label="AI prompt and projects">
+        <section class="dark-card">
+          <div class="card-title-row">
+            <h2><span aria-hidden="true" style="color:var(--purple-bright);">✦</span> Describe Your Idea</h2>
+            <button class="card-link" id="open-startup-kit-empty" type="button" style="display:none;">Kit</button>
+          </div>
+          <p class="card-sub">Tell us what kind of website you want to build...</p>
+
+          <form id="chat-form" class="idea-composer">
+            <div class="idea-textarea-wrap">
+              <label class="sr-only" for="chat-input">Describe your website or startup idea</label>
+              <textarea id="chat-input" rows="3" placeholder="A modern portfolio website for a developer with stunning UI and dark theme" maxlength="12000"></textarea>
+              <span class="idea-sparkle-badge" aria-hidden="true">✦</span>
+            </div>
+
+            <div class="dark-chips">
+              <button class="dark-chip prompt-chip" type="button" data-prompt="Create a modern portfolio website for a developer and creator with a dark cosmic theme, selected projects, skills, and contact section.">Portfolio</button>
+              <button class="dark-chip prompt-chip" type="button" data-prompt="Build a SaaS landing page for a startup product with a clear problem and solution, interactive features, pricing, and waitlist signup.">SaaS Landing</button>
+              <button class="dark-chip prompt-chip" type="button" data-prompt="Build a startup idea page explaining the problem, our solution, who it is for, launch roadmap, and early-access call to action.">Startup</button>
+              <a class="dark-chip" href="./startup-options.html" data-kit-nav style="text-decoration:none;">More ▾</a>
+            </div>
+
+            <div class="composer-actions">
+              <button class="ask-btn" id="ask-button" type="submit">
+                <span aria-hidden="true">✦</span> Ask Web Bro
+              </button>
+              <button class="generate-btn glow-cta" id="send-button" type="button">
+                <span aria-hidden="true">✦</span> Generate Website <span aria-hidden="true">✦</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="agent-strip" aria-label="Agent workflow">
+            <div class="agent-step is-current" data-step="thinking"><span class="agent-avatar thinker-avatar">T</span><span>Think</span></div>
+            <span class="step-connector"></span>
+            <div class="agent-step" data-step="designing"><span class="agent-avatar designer-avatar">D</span><span>Design</span></div>
+            <span class="step-connector"></span>
+            <div class="agent-step" data-step="coding"><span class="agent-avatar coder-avatar">C</span><span>Code</span></div>
+            <span class="step-connector"></span>
+            <div class="agent-step" data-step="reviewing"><span class="agent-avatar review-avatar">✓</span><span>Review</span></div>
+          </div>
+
+          <div class="reply-heading"><span>Web Bro replies</span><span>Fast answer</span></div>
+          <div class="conversation" id="conversation" aria-live="polite" aria-label="Conversation messages">
+            <div class="welcome-card" id="welcome-card" hidden></div>
+            <div class="messages" id="messages"></div>
+          </div>
+        </section>
+
+        <!-- Quick Templates Card -->
+        <section class="dark-card">
+          <div class="card-title-row">
+            <h2><span aria-hidden="true">⊞</span> Quick Templates</h2>
+            <a class="card-link" href="./startup-options.html" data-kit-nav>View All →</a>
+          </div>
+          <div class="quick-templates-grid">
+            <button class="quick-tpl prompt-chip" type="button" data-prompt="Create a sleek developer &amp; creator portfolio website with dark aesthetics, hero showcase, 3 featured projects, and contact form.">
+              <span class="quick-tpl-thumb thumb-portfolio">Portfolio</span>
+              <span>Portfolio</span>
+            </button>
+            <button class="quick-tpl prompt-chip" type="button" data-prompt="Build a Grow Faster SaaS startup landing page with hero, product metrics, feature cards, pricing tiers, and get-started CTA.">
+              <span class="quick-tpl-thumb thumb-saas">Grow<br>Faster</span>
+              <span>SaaS</span>
+            </button>
+            <button class="quick-tpl prompt-chip" type="button" data-prompt="Build a Build Bigger startup idea page explaining the problem, our solution, who it is for, and a launch waitlist.">
+              <span class="quick-tpl-thumb thumb-startup">Build<br>Bigger</span>
+              <span>Startup</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Your Projects Card -->
+        <section class="dark-card">
+          <div class="card-title-row">
+            <h2><span aria-hidden="true">📁</span> Your Projects</h2>
+            <button class="card-link" id="your-projects-view-all" type="button">View All →</button>
+          </div>
+          <div class="projects-mini-list" id="your-projects-mini-list"></div>
+        </section>
+      </aside>
+
+      <!-- Column 3: Split Code + Live Preview Workbench & Bottom Ready Bar -->
+      <section class="workbench-column" aria-label="Website code and preview">
+        <div class="studio-panel">
+          <div class="studio-toolbar">
+            <div class="view-tabs" role="tablist" aria-label="Studio view">
+              <button class="view-tab is-active" id="split-tab" type="button" role="tab" aria-selected="true" data-view="split"><span aria-hidden="true">◫</span> Split</button>
+              <button class="view-tab" id="code-tab" type="button" role="tab" aria-selected="false" data-view="code"><span aria-hidden="true">&lt;/&gt;</span> Code <span id="file-count" class="count-badge">0</span></button>
+              <button class="view-tab" id="preview-tab" type="button" role="tab" aria-selected="false" data-view="preview"><span aria-hidden="true">👁</span> Preview</button>
+              <a class="view-tab" href="./startup-roadmap.html" data-kit-nav style="text-decoration:none;"><span aria-hidden="true">🗺</span> Roadmap</a>
+            </div>
+            <div class="preview-tools">
+              <div class="device-switcher" role="group" aria-label="Preview size">
+                <button class="device-button is-active" type="button" data-device="desktop" aria-label="Desktop preview" title="Desktop"><span aria-hidden="true">▱</span></button>
+                <button class="device-button" type="button" data-device="tablet" aria-label="Tablet preview" title="Tablet"><span aria-hidden="true">▯</span></button>
+                <button class="device-button" type="button" data-device="mobile" aria-label="Mobile preview" title="Mobile"><span aria-hidden="true">▯</span></button>
+              </div>
+              <span class="toolbar-divider"></span>
+              <button class="icon-button small-icon-button" id="refresh-preview" type="button" title="Refresh preview" aria-label="Refresh preview">↻</button>
+              <button class="icon-button small-icon-button" id="undo-button" type="button" title="Undo last change" aria-label="Undo last change" disabled>↶</button>
+              <button class="button button-primary button-small" id="export-button" type="button">
+                <span aria-hidden="true">🚀</span> Deploy ZIP
+              </button>
+            </div>
+          </div>
+
+          <div class="workbench-split">
+            <section class="code-workspace" id="code-workspace" aria-label="Project files and code editor">
+              <div class="files-sidebar">
+                <div class="files-heading"><span>FILES</span><button class="icon-button tiny-icon-button" id="add-file-button" type="button" title="Add a file" aria-label="Add a file">＋</button></div>
+                <div class="file-list" id="file-list" role="tree" aria-label="Project files"></div>
+              </div>
+              <div class="editor-panel">
+                <div class="editor-toolbar">
+                  <div class="editor-file-name"><span class="file-type-mark" id="editor-file-mark">◇</span><span id="editor-file-name">Select a file</span><span class="unsaved-dot" id="editor-unsaved" hidden></span></div>
+                  <div class="editor-actions"><span class="editor-language" id="editor-language">—</span><button class="button button-quiet button-small" id="save-file-button" type="button" disabled>Save</button></div>
+                </div>
+                <label class="sr-only" for="code-editor">File contents</label>
+                <textarea id="code-editor" class="code-editor" spellcheck="false" autocomplete="off" autocapitalize="off" disabled placeholder="Describe your idea on the left and click Generate Website to view and edit your code here."></textarea>
+              </div>
+            </section>
+
+            <div class="preview-stage" id="preview-stage">
+              <div class="browser-chrome">
+                <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="address-bar"><span class="lock-icon" aria-hidden="true">🔒</span><span id="preview-address">your-startup.preview</span><span class="address-menu" aria-hidden="true">•••</span></div>
+                <button class="icon-button small-icon-button open-preview-button" id="open-preview-button" type="button" title="Open preview in a new tab" aria-label="Open preview in a new tab">↗</button>
+              </div>
+              <div class="preview-empty" id="preview-empty">
+                <div class="empty-art" aria-hidden="true">
+                  <div class="empty-art-card card-back"></div>
+                  <div class="empty-art-card card-front"><span class="art-sun"></span><span class="art-line"></span><span class="art-line short"></span><span class="art-button"></span></div>
+                  <span class="art-star star-one">✳</span><span class="art-star star-two">✦</span>
+                </div>
+                <h2>Turn Your Ideas Into Stunning Websites</h2>
+                <p>Describe your website or startup idea on the left, approve the plan, and watch it come to life right here.</p>
+                <div class="empty-actions">
+                  <button class="button button-primary button-small" id="start-building-button" type="button">Start Building Free →</button>
+                  <a class="button button-quiet button-small" href="./startup-kit.html" data-kit-nav>Open Startup Kit ✦</a>
+                </div>
+              </div>
+              <iframe id="preview-frame" title="Generated website preview" sandbox="allow-scripts allow-forms allow-popups allow-modals" hidden></iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Ready Banner -->
+        <div class="ready-banner">
+          <div class="ready-banner-left">
+            <span class="ready-sparkle" aria-hidden="true">✦</span>
+            <div>
+              <strong id="status-message">Ready when you are</strong>
+              <span id="status-files">Describe your idea to generate code, preview it live, and export to deploy.</span>
+            </div>
+          </div>
+          <div class="ready-banner-actions">
+            <button class="button button-quiet button-small" id="banner-preview-button" type="button">👁 Preview ↗</button>
+            <button class="button button-primary button-small" id="banner-deploy-button" type="button">🚀 Deploy Now →</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="assertive" aria-atomic="true"></div>
+
+  <dialog class="modal startup-kit-modal" id="startup-kit-dialog" aria-labelledby="startup-kit-title">
+    <div class="modal-header">
+      <div><p class="eyebrow">FOUNDERS · STUDENTS · CREATORS</p><h2 id="startup-kit-title">Startup Kit</h2></div>
+      <button class="icon-button modal-close" type="button" data-close-dialog="startup-kit-dialog" aria-label="Close Startup Kit">×</button>
+    </div>
+    <div class="modal-content">
+      <form id="idea-builder-form" class="idea-builder-form">
+        <label class="field-label">What is your startup or website idea?<input id="idea-name-input" type="text" maxlength="200"></label>
+        <label class="field-label">What problem does it solve?<input id="idea-problem-input" type="text" maxlength="300"></label>
+        <label class="field-label">Who is it for?<input id="idea-audience-input" type="text" maxlength="200"></label>
+        <label class="field-label">Sections &amp; visual style<input id="idea-style-input" type="text" maxlength="250"></label>
+        <button class="button button-primary" type="submit">Build Startup Idea Page</button>
+      </form>
+      <button class="button button-quiet" id="ask-startup-plan-button" type="button">Ask AI for project setup</button>
+      <button class="button button-primary" id="kit-export-button" type="button">Export ZIP</button>
+    </div>
+  </dialog>
+
+  <dialog class="modal settings-modal" id="settings-dialog" aria-labelledby="settings-title">
+    <form method="dialog" class="modal-dismiss-form"><button class="sr-only" aria-label="Close settings">Close</button></form>
+    <div class="modal-header"><div><p class="eyebrow">MAKE IT YOURS</p><h2 id="settings-title">AI settings</h2></div><button class="icon-button modal-close" type="button" data-close-dialog="settings-dialog" aria-label="Close settings">×</button></div>
+    <div class="modal-content">
+      <p class="settings-intro">Web Bro uses the AI provider configured on this computer. Provider credentials remain on the local server.</p>
+      <div class="local-service-note"><span class="status-indicator"></span><span>AI service</span><span id="settings-service-status">Check connection with the toolbar button</span></div>
+      <label class="toggle-row"><input id="same-model-toggle" type="checkbox"><span class="toggle-track"></span><span><strong>Use one model for all roles</strong><small>Apply one AI model to Thinker, Designer and Coder.</small></span></label>
+      <div class="shared-model-fields" id="shared-model-fields" hidden>
+        <label class="field-label">Model<input id="shared-model" type="text" autocomplete="off"></label>
+      </div>
+      <div class="role-settings" id="role-settings">
+        <section class="role-setting" data-role="thinker"><div class="role-title"><span class="agent-avatar thinker-avatar">T</span><span>Thinker</span></div><label class="field-label">AI model<input class="role-model" type="text" autocomplete="off"></label></section>
+        <section class="role-setting" data-role="designer"><div class="role-title"><span class="agent-avatar designer-avatar">D</span><span>Designer</span></div><label class="field-label">AI model<input class="role-model" type="text" autocomplete="off"></label></section>
+        <section class="role-setting" data-role="coder"><div class="role-title"><span class="agent-avatar coder-avatar">C</span><span>Coder</span></div><label class="field-label">AI model<input class="role-model" type="text" autocomplete="off"></label></section>
+      </div>
+      <div class="settings-warning"><span aria-hidden="true">ⓘ</span><span>Model names must match the configured provider. NVIDIA models use identifiers such as <code>nvidia/nemotron-3.5-lightning-30b-a3b</code>; Ollama models use local tags such as <code>qwen2.5-coder:7b</code>.</span></div>
+    </div>
+    <div class="modal-footer"><button class="button button-quiet" type="button" data-close-dialog="settings-dialog">Cancel</button><button class="button button-primary" id="save-settings-button" type="button">Save settings</button></div>
+  </dialog>
+
+  <dialog class="modal history-modal" id="history-dialog" aria-labelledby="history-title">
+    <div class="modal-header"><div><p class="eyebrow">YOUR WORK, KEPT SAFE</p><h2 id="history-title">Version history</h2></div><button class="icon-button modal-close" type="button" data-close-dialog="history-dialog" aria-label="Close history">×</button></div>
+    <div class="modal-content"><p class="settings-intro">Switch projects or restore a previous snapshot of the current project's files. Your current version will be saved first.</p><div class="project-switch-list" id="project-switch-list"></div><div class="history-list" id="history-list"></div></div>
+    <div class="modal-footer"><button class="button button-quiet" type="button" data-close-dialog="history-dialog">Done</button></div>
+  </dialog>
+
+  <dialog class="modal confirm-modal" id="new-project-dialog" aria-labelledby="new-project-title">
+    <div class="modal-header"><div><p class="eyebrow">FRESH CANVAS</p><h2 id="new-project-title">Start a new project?</h2></div><button class="icon-button modal-close" type="button" data-close-dialog="new-project-dialog" aria-label="Close">×</button></div>
+    <div class="modal-content"><p class="settings-intro">Your current project is saved in this browser. Starting fresh creates a separate project; switch back to earlier projects from History.</p></div>
+    <div class="modal-footer"><button class="button button-quiet" type="button" data-close-dialog="new-project-dialog">Cancel</button><button class="button button-primary" id="confirm-new-project" type="button">Start fresh</button></div>
+  </dialog>
+
+  <dialog class="modal prompt-modal" id="add-file-dialog" aria-labelledby="add-file-title">
+    <div class="modal-header"><div><p class="eyebrow">PROJECT FILES</p><h2 id="add-file-title">Add a file</h2></div><button class="icon-button modal-close" type="button" data-close-dialog="add-file-dialog" aria-label="Close">×</button></div>
+    <form id="add-file-form"><div class="modal-content"><label class="field-label">File path<input id="new-file-path" type="text" placeholder="pages/about.html" autocomplete="off" required maxlength="160"></label><p class="field-help">Use a relative path such as <code>pages/about.html</code>. Paths must stay inside the project.</p></div><div class="modal-footer"><button class="button button-quiet" type="button" data-close-dialog="add-file-dialog">Cancel</button><button class="button button-primary" type="submit">Add file</button></div></form>
+  </dialog>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/code-response.js"></script>
+  <script src="../js/prompts.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/agent.js"></script>
+  <script src="../js/preview.js"></script>
+  <script src="../js/editor.js"></script>
+  <script src="../js/export.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>
