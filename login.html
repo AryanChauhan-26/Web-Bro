@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080611">
+  <meta name="description" content="Sign in to your Web Bro website-building studio.">
+  <title>Sign in — Web Bro</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body class="auth-page">
+  <main class="auth-layout">
+    <section class="auth-story" aria-label="About Web Bro">
+      <a class="auth-brand" href="index.html" aria-label="Web Bro home">
+        <img class="auth-logo" src="assets/web-bro-neon-logo.png" alt="Web Bro">
+        <span class="auth-brand-tag">STUDIO</span>
+      </a>
+      <div class="story-copy">
+        <span class="story-kicker"><span class="story-sparkle">✳</span> YOUR IDEAS, BUILT BEAUTIFULLY</span>
+        <h1>Your next big idea<br>starts right here.</h1>
+        <p>Sign in to your creative studio and turn a spark of inspiration into a website worth sharing.</p>
+        <div class="story-art" aria-hidden="true">
+          <div class="art-glow"></div>
+          <div class="art-window">
+            <div class="art-window-bar"><i></i><i></i><i></i><span>your-next-idea.preview</span></div>
+            <div class="art-window-content"><span class="art-kicker"></span><span class="art-heading"></span><span
+                class="art-heading art-heading-short"></span><span class="art-copy"></span><span
+                class="art-copy art-copy-short"></span><span class="art-cta"></span>
+              <div class="art-landscape"><i></i><b></b><em></em></div>
+            </div>
+          </div>
+          <span class="art-float float-one">✦</span><span class="art-float float-two">✳</span>
+          <span class="art-agent agent-think">T</span><span class="art-agent agent-design">D</span><span
+            class="art-agent agent-code">C</span>
+        </div>
+      </div>
+      <p class="story-footnote"><span class="footnote-dot"></span> Your projects stay in this browser.</p>
+    </section>
+
+    <section class="auth-main" aria-labelledby="auth-title">
+      <div class="auth-card">
+        <a class="mobile-brand" href="index.html" aria-label="Web Bro home">
+          <img class="auth-logo" src="assets/web-bro-neon-logo.png" alt="Web Bro">
+        </a>
+        <p class="auth-eyebrow" id="auth-eyebrow">WELCOME TO YOUR STUDIO</p>
+        <h2 id="auth-title">Let’s make something.</h2>
+        <p class="auth-intro" id="auth-intro">Sign in to pick up where your next idea begins.</p>
+
+        <div class="auth-mode" id="auth-mode" role="tablist" aria-label="Account action" hidden>
+          <button type="button" class="auth-mode-button is-active" role="tab" aria-selected="true"
+            data-mode="login">Sign in</button>
+          <button type="button" class="auth-mode-button" role="tab" aria-selected="false" data-mode="setup">Create
+            account</button>
+        </div>
+
+        <div class="auth-notice" id="auth-notice" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+        <form class="auth-form" id="auth-form" novalidate>
+          <div id="name-field" hidden>
+            <label class="auth-label" for="name">Name</label>
+            <div class="auth-input-wrap"><span class="input-icon" aria-hidden="true">◉</span><input id="name"
+                name="name" type="text" autocomplete="name" placeholder="Your name" maxlength="100">
+            </div>
+          </div>
+
+          <label class="auth-label" for="email">Email address</label>
+          <div class="auth-input-wrap"><span class="input-icon" aria-hidden="true">✉</span><input id="email"
+              name="email" type="email" autocomplete="username" placeholder="you@example.com" maxlength="254" required>
+          </div>
+          <p class="account-email-hint" id="account-email-hint" hidden>
+            You can reuse this email for another account. Use a different account name and password.
+          </p>
+
+          <div class="password-label-row">
+            <label class="auth-label" for="password">Password</label>
+            <span class="password-hint" id="password-hint">At least 12 characters</span>
+          </div>
+          <div class="auth-input-wrap"><span class="input-icon lock-icon" aria-hidden="true">◇</span><input
+              id="password" name="password" type="password" autocomplete="current-password"
+              placeholder="Enter your password" minlength="12" maxlength="256" required><button class="password-toggle"
+              id="password-toggle" type="button" aria-label="Show password" aria-pressed="false">Show</button></div>
+
+          <div id="confirm-password-field" hidden>
+            <label class="auth-label confirm-label" for="confirm-password">Confirm password</label>
+            <div class="auth-input-wrap"><span class="input-icon lock-icon" aria-hidden="true">◇</span><input
+                id="confirm-password" name="confirm-password" type="password" autocomplete="new-password"
+                placeholder="Enter your password again" minlength="12" maxlength="256"></div>
+          </div>
+
+          <button class="auth-submit" id="auth-submit" type="submit"><span id="submit-label">Sign in</span><span
+              aria-hidden="true">↗</span></button>
+        </form>
+
+        <div class="auth-divider"><span></span><span>PRIVATE BY DESIGN</span><span></span></div>
+        <p class="auth-security"><span aria-hidden="true">◈</span> Your password is securely hashed and stored on this
+          device. Your sign-in details are never added to your website projects.</p>
+        <p class="auth-footnote" id="auth-footnote">
+          <button type="button" data-switch-mode="reset">Forgot password?</button>
+          <span aria-hidden="true">·</span>
+          New to Web Bro? <button type="button" data-switch-mode="setup">Create another account with this email</button>
+        </p>
+      </div>
+      <footer class="auth-footer"><span>© <span id="current-year"></span> Web Bro Studio</span><span>Made for the ideas
+          you can’t stop thinking about.</span></footer>
+    </section>
+  </main>
+  <script src="js/auth.js"></script>
+</body>
+
+</html>
