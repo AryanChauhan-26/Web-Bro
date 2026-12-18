@@ -15,16 +15,24 @@ if [ "$NODE_MAJOR" -lt 18 ]; then
   exit 1
 fi
 
-if [ -z "${GOOGLE_API_KEY:-}" ]; then
-  printf "Enter your Google Gemini API key (input is hidden and will not be saved): "
-  IFS= read -r -s GOOGLE_API_KEY
-  printf "\n"
-  if [ -z "$GOOGLE_API_KEY" ]; then
-    printf "No API key entered. Web Bro's AI service was not started.\n"
+if [ -f ".env.local" ]; then
+  set -a
+  . ./.env.local
+  set +a
+fi
+
+if [ -z "${NVIDIA_API_KEY:-}" ]; then
+  if ! command -v ollama >/dev/null 2>&1; then
+    printf "Set NVIDIA_API_KEY or install Ollama to run Web Bro's AI. See README.md for setup.\n"
     read -r -p "Press Return to close."
     exit 1
   fi
-  export GOOGLE_API_KEY
+
+  if ! curl --silent --fail "http://127.0.0.1:11434/api/tags" >/dev/null; then
+    printf "Ollama is installed but its local service is not responding. Open the Ollama app, then run this file again.\n"
+    read -r -p "Press Return to close."
+    exit 1
+  fi
 fi
 
 node server.js &
