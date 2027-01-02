@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080512">
+  <meta name="description" content="Web Bro Idea Roadmap — Generate a step-by-step execution roadmap for your startup idea.">
+  <title>Startup Idea Roadmap — Web Bro</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/startup-kit.css">
+</head>
+<body class="kit-page">
+  <div class="kit-shell">
+    <aside class="kit-sidebar" aria-label="Studio navigation">
+    <nav class="kit-sidebar-nav">
+      <a class="kit-rail-link is-active" href="./index.html" data-smooth-nav><span aria-hidden="true">⌂</span>Studio</a>
+      <a class="kit-rail-link" href="./startup-options.html" data-smooth-nav><span aria-hidden="true">▦</span>Templates</a>
+      <a class="kit-rail-link" href="./index.html" data-smooth-nav><span aria-hidden="true">▣</span>Projects</a>
+      <a class="kit-rail-link" href="./startup-tools.html" data-smooth-nav><span aria-hidden="true">↗</span>Deployments</a>
+      <a class="kit-rail-link" href="./index.html" data-smooth-nav><span aria-hidden="true">⚙</span>Settings</a>
+    </nav>
+    <a class="kit-sidebar-brand" href="./index.html" data-smooth-nav aria-label="Open Web Bro Studio"><span class="kit-brand-code" aria-hidden="true">&lt;/&gt;</span><span><strong>Web Bro</strong><small>v1.0.0</small></span></a>
+    </aside>
+
+    <div class="kit-content">
+    <header class="topbar kit-topbar">
+      <a class="kit-brand" href="./startup-kit.html" data-smooth-nav aria-label="Back to Startup Kit"><span class="kit-brand-code" aria-hidden="true">&lt;/&gt;</span><span class="kit-brand-name">Web Bro</span><span class="kit-studio-pill">Studio</span></a>
+      <div class="kit-top-actions"><span class="account-email" id="kit-account-email" title="Signed-in account"></span><a class="kit-top-link" href="./index.html" data-smooth-nav>Open Studio <span aria-hidden="true">↗</span></a></div>
+    </header>
+    <main class="kit-main">
+      <a class="kit-back" href="./startup-kit.html" data-smooth-nav><span aria-hidden="true">←</span> Back to Startup Kit</a>
+      <section class="kit-section roadmap-section" id="roadmap-section" aria-labelledby="roadmap-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">OPTION 2 · PLAN YOUR NEXT STEPS</p>
+            <h1 id="roadmap-title">Idea <span class="kit-title-accent">Roadmap</span></h1>
+            <p class="section-sub">Describe your idea, stage, and timeline to get a clear, phase-by-phase execution roadmap.</p>
+          </div>
+        </div>
+
+        <div class="roadmap-grid">
+          <form id="roadmap-form" class="roadmap-form-card">
+            <label class="field-label">
+              Describe your startup idea
+              <textarea id="roadmap-idea-input" rows="4" placeholder="e.g., An open-source tool that helps local coffee shops launch loyalty cards without expensive POS hardware." required maxlength="1500"></textarea>
+            </label>
+            <div class="form-row-two">
+              <label class="field-label">
+                Current stage
+                <select id="roadmap-stage-select">
+                  <option value="Just an idea">Just an idea</option>
+                  <option value="Building MVP">Building MVP</option>
+                  <option value="Ready to launch">Ready to launch</option>
+                  <option value="Growing early users">Growing early users</option>
+                </select>
+              </label>
+              <label class="field-label">
+                Target timeline
+                <select id="roadmap-timeline-select">
+                  <option value="Weekend (48 hours)">Weekend (48 hours)</option>
+                  <option value="2 Weeks" selected>2 Weeks</option>
+                  <option value="1 Month">1 Month</option>
+                  <option value="3 Months">3 Months</option>
+                </select>
+              </label>
+            </div>
+            <div class="roadmap-form-actions">
+              <button class="button button-primary" id="generate-roadmap-button" type="submit">Generate Startup Roadmap ✦</button>
+            </div>
+            <p class="field-help">Uses your local Ollama model to create a custom roadmap. If Ollama is unavailable, generates a structured starter roadmap.</p>
+          </form>
+
+          <div class="roadmap-result-card" id="roadmap-result-card">
+            <div class="roadmap-empty" id="roadmap-empty">
+              <span class="roadmap-empty-icon" aria-hidden="true">🗺️</span>
+              <h3>Your roadmap will appear here</h3>
+              <p>Enter your startup idea on the left and click <strong>Generate Startup Roadmap</strong> to get phases, milestones, and actionable tasks.</p>
+            </div>
+
+            <div id="roadmap-output" hidden>
+              <div class="roadmap-output-head">
+                <div>
+                  <span class="roadmap-badge" id="roadmap-badge">Roadmap</span>
+                  <h3 id="roadmap-output-title">Startup Execution Roadmap</h3>
+                </div>
+                <div class="roadmap-output-actions">
+                  <button class="button button-quiet button-small" id="copy-roadmap-button" type="button">Copy Markdown</button>
+                  <button class="button button-primary button-small" id="build-roadmap-site-button" type="button">Build Roadmap Page in Studio →</button>
+                </div>
+              </div>
+              <div class="roadmap-phases" id="roadmap-phases"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="assertive" aria-atomic="true"></div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/startup-kit.js"></script>
+</body>
+</html>
