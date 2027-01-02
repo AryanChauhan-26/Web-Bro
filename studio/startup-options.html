@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080512">
+  <meta name="description" content="Web Bro Start Options — Choose a startup template or build a custom startup idea page.">
+  <title>Start Your Own Startup — Web Bro</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/startup-kit.css">
+</head>
+<body class="kit-page">
+  <div class="kit-shell">
+    <aside class="kit-sidebar" aria-label="Studio navigation">
+    <nav class="kit-sidebar-nav">
+      <a class="kit-rail-link is-active" href="./index.html" data-smooth-nav><span aria-hidden="true">⌂</span>Studio</a>
+      <a class="kit-rail-link" href="./startup-options.html" data-smooth-nav><span aria-hidden="true">▦</span>Templates</a>
+      <a class="kit-rail-link" href="./index.html" data-smooth-nav><span aria-hidden="true">▣</span>Projects</a>
+      <a class="kit-rail-link" href="./startup-tools.html" data-smooth-nav><span aria-hidden="true">↗</span>Deployments</a>
+      <a class="kit-rail-link" href="./index.html" data-smooth-nav><span aria-hidden="true">⚙</span>Settings</a>
+    </nav>
+    <a class="kit-sidebar-brand" href="./index.html" data-smooth-nav aria-label="Open Web Bro Studio"><span class="kit-brand-code" aria-hidden="true">&lt;/&gt;</span><span><strong>Web Bro</strong><small>v1.0.0</small></span></a>
+    </aside>
+
+    <div class="kit-content">
+    <header class="topbar kit-topbar">
+      <a class="kit-brand" href="./startup-kit.html" data-smooth-nav aria-label="Back to Startup Kit"><span class="kit-brand-code" aria-hidden="true">&lt;/&gt;</span><span class="kit-brand-name">Web Bro</span><span class="kit-studio-pill">Studio</span></a>
+      <div class="kit-top-actions"><span class="account-email" id="kit-account-email" title="Signed-in account"></span><a class="kit-top-link" href="./index.html" data-smooth-nav>Open Studio <span aria-hidden="true">↗</span></a></div>
+    </header>
+    <main class="kit-main">
+      <a class="kit-back" href="./startup-kit.html" data-smooth-nav><span aria-hidden="true">←</span> Back to Startup Kit</a>
+      <section class="kit-section" id="start-options" aria-labelledby="start-options-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">OPTION 1 · PICK A STARTING POINT</p>
+            <h1 id="start-options-title">Start <span class="kit-title-accent">Options</span></h1>
+            <p class="section-sub">Choose a ready-made startup launch blueprint to open directly in Studio, or customize your own below.</p>
+          </div>
+          <div class="filter-pills" role="group" aria-label="Filter startup templates">
+            <button class="filter-pill is-active" type="button" data-filter="all">All</button>
+            <button class="filter-pill" type="button" data-filter="saas">SaaS &amp; AI</button>
+            <button class="filter-pill" type="button" data-filter="student">Student</button>
+            <button class="filter-pill" type="button" data-filter="creator">Creator</button>
+            <button class="filter-pill" type="button" data-filter="local">Local &amp; Service</button>
+            <button class="filter-pill" type="button" data-filter="opensource">Open Source</button>
+          </div>
+        </div>
+
+        <div class="template-grid" id="template-grid"></div>
+
+        <div class="custom-builder-card">
+          <div class="custom-builder-copy">
+            <p class="eyebrow">CUSTOM IDEA BUILDER</p>
+            <h3>Have a specific startup idea in mind?</h3>
+            <p>Fill in the essentials below and Web Bro Studio will turn them into a focused startup page explaining the problem, your solution, and who it is for.</p>
+          </div>
+          <form id="custom-startup-form" class="custom-startup-form">
+            <div class="form-row-two">
+              <label class="field-label">
+                Startup or project name
+                <input id="custom-idea-name" type="text" placeholder="e.g., StudySync" required maxlength="150">
+              </label>
+              <label class="field-label">
+                Who is it for?
+                <input id="custom-idea-audience" type="text" placeholder="e.g., College students &amp; study groups" required maxlength="200">
+              </label>
+            </div>
+            <label class="field-label">
+              What problem does it solve?
+              <input id="custom-idea-problem" type="text" placeholder="e.g., Students lose track of assignments across multiple syllabi" required maxlength="300">
+            </label>
+            <div class="form-row-two">
+              <label class="field-label">
+                Your solution
+                <input id="custom-idea-solution" type="text" placeholder="e.g., One-click syllabus scanner that builds a shared weekly plan" required maxlength="300">
+              </label>
+              <label class="field-label">
+                Visual style &amp; sections
+                <input id="custom-idea-style" type="text" placeholder="e.g., Clean &amp; energetic; Hero, Problem/Solution, Demo, Waitlist" maxlength="250">
+              </label>
+            </div>
+            <div class="form-actions">
+              <button class="button button-primary" type="submit">Build this startup in Studio →</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="assertive" aria-atomic="true"></div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/startup-kit.js"></script>
+</body>
+</html>
