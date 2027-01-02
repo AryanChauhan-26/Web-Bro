@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080512">
+  <meta name="description" content="Web Bro Startup Setup Tools — Launch checklist, one-liner pitch helper, and Vercel/Netlify deployment guide.">
+  <title>Startup Setup Tools — Web Bro</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/startup-kit.css">
+</head>
+<body class="kit-page">
+  <div class="kit-shell">
+    <aside class="kit-sidebar" aria-label="Studio navigation">
+    <nav class="kit-sidebar-nav">
+      <a class="kit-rail-link is-active" href="./index.html" data-smooth-nav><span aria-hidden="true">⌂</span>Studio</a>
+      <a class="kit-rail-link" href="./startup-options.html" data-smooth-nav><span aria-hidden="true">▦</span>Templates</a>
+      <a class="kit-rail-link" href="./index.html" data-smooth-nav><span aria-hidden="true">▣</span>Projects</a>
+      <a class="kit-rail-link" href="./startup-tools.html" data-smooth-nav><span aria-hidden="true">↗</span>Deployments</a>
+      <a class="kit-rail-link" href="./index.html" data-smooth-nav><span aria-hidden="true">⚙</span>Settings</a>
+    </nav>
+    <a class="kit-sidebar-brand" href="./index.html" data-smooth-nav aria-label="Open Web Bro Studio"><span class="kit-brand-code" aria-hidden="true">&lt;/&gt;</span><span><strong>Web Bro</strong><small>v1.0.0</small></span></a>
+    </aside>
+
+    <div class="kit-content">
+    <header class="topbar kit-topbar">
+      <a class="kit-brand" href="./startup-kit.html" data-smooth-nav aria-label="Back to Startup Kit"><span class="kit-brand-code" aria-hidden="true">&lt;/&gt;</span><span class="kit-brand-name">Web Bro</span><span class="kit-studio-pill">Studio</span></a>
+      <div class="kit-top-actions"><span class="account-email" id="kit-account-email" title="Signed-in account"></span><a class="kit-top-link" href="./index.html" data-smooth-nav>Open Studio <span aria-hidden="true">↗</span></a></div>
+    </header>
+    <main class="kit-main">
+      <a class="kit-back" href="./startup-kit.html" data-smooth-nav><span aria-hidden="true">←</span> Back to Startup Kit</a>
+      <section class="kit-section" id="setup-tools" aria-labelledby="setup-tools-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">OPTION 3 · ORGANIZE &amp; LAUNCH</p>
+            <h1 id="setup-tools-title">Setup <span class="kit-title-accent">Tools</span></h1>
+            <p class="section-sub">Practical tools to sharpen your pitch, track launch readiness, and deploy your exported site.</p>
+          </div>
+        </div>
+
+        <div class="toolkit-grid">
+          <div class="toolkit-card">
+            <h3>Launch Checklist</h3>
+            <p class="toolkit-sub">Saved locally in your browser.</p>
+            <div class="startup-checklist" id="kit-page-checklist">
+              <label class="check-item"><input type="checkbox" data-check-id="problem"><span><strong>Clarify problem &amp; audience</strong><small>Know who you help and why it matters.</small></span></label>
+              <label class="check-item"><input type="checkbox" data-check-id="generate"><span><strong>Generate first website</strong><small>Build your startup idea page in Studio.</small></span></label>
+              <label class="check-item"><input type="checkbox" data-check-id="refine"><span><strong>Refine with follow-ups</strong><small>Test mobile, tablet, and desktop views.</small></span></label>
+              <label class="check-item"><input type="checkbox" data-check-id="review"><span><strong>Inspect content &amp; code</strong><small>Review every file in the Code tab.</small></span></label>
+              <label class="check-item"><input type="checkbox" data-check-id="deploy"><span><strong>Export ZIP &amp; deploy</strong><small>Publish to Vercel or Netlify.</small></span></label>
+            </div>
+          </div>
+
+          <div class="toolkit-card">
+            <h3>One-Liner Pitch Helper</h3>
+            <p class="toolkit-sub">Craft a clear pitch for your hero section.</p>
+            <div class="pitch-inputs">
+              <input id="pitch-who" type="text" placeholder="Who (e.g., college founders)" maxlength="100">
+              <input id="pitch-problem" type="text" placeholder="Problem (e.g., launching a first site)" maxlength="140">
+              <input id="pitch-solution" type="text" placeholder="Solution (e.g., plain-English AI builder)" maxlength="140">
+            </div>
+            <div class="pitch-preview" id="pitch-preview">We help <strong>[who]</strong> solve <strong>[problem]</strong> with <strong>[solution]</strong>.</div>
+            <div class="toolkit-actions">
+              <button class="button button-quiet button-small" id="copy-pitch-button" type="button">Copy pitch</button>
+              <button class="button button-primary button-small" id="use-pitch-button" type="button">Build from pitch →</button>
+            </div>
+          </div>
+
+          <div class="toolkit-card">
+            <h3>Deploy to Vercel or Netlify</h3>
+            <p class="toolkit-sub">Zero-config static hosting for your exported ZIP.</p>
+            <div class="deploy-cards">
+              <div class="deploy-card">
+                <h3>1. Export ZIP in Studio</h3>
+                <p>Click <strong>Export ZIP</strong> in Studio to download your clean HTML, CSS, and JS files.</p>
+              </div>
+              <div class="deploy-card">
+                <h3>2. Netlify Drop</h3>
+                <p>Unzip your project and drag the folder onto <strong>Netlify Drop</strong> for an instant live URL.</p>
+              </div>
+              <div class="deploy-card">
+                <h3>3. Vercel</h3>
+                <p>Run <code>vercel</code> inside your unzipped folder or push to GitHub and import into Vercel.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="assertive" aria-atomic="true"></div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/startup-kit.js"></script>
+</body>
+</html>
